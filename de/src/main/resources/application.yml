@@ -1,0 +1,12 @@
+spring:
+  main:
+    web-application-type: none # 控制台应用，不启动 Web 服务器
+
+app:
+  weather:
+    # 高德天气 API — 去 https://console.amap.com 注册获取 Key
+    api-key: ${GAODE_API_KEY:GAODE_API_KEY}
+    url: https://restapi.amap.com/v3/weather/weatherInfo
+  ai:
+    # AI 模型 API Key — 去对应平台注册获取
+    api-key: ${AI_API_KEY:你的AI_KEY}
