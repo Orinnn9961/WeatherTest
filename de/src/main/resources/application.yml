@@ -1,12 +1,20 @@
 spring:
   main:
-    web-application-type: none # 控制台应用，不启动 Web 服务器
+    web-application-type: none # iLink 使用长轮询，不需要 Web 服务器
 
 app:
   weather:
-    # 高德天气 API — 去 https://console.amap.com 注册获取 Key
     api-key: ${GAODE_API_KEY:GAODE_API_KEY}
     url: https://restapi.amap.com/v3/weather/weatherInfo
   ai:
-    # AI 模型 API Key — 去对应平台注册获取
-    api-key: ${AI_API_KEY:你的AI_KEY}
+    api-key: ${AI_API_KEY:AI_API_KEY}
+
+ilink:
+  # 连接超时（毫秒）
+  connect-timeout-ms: 35000
+  # 读取超时（毫秒）
+  read-timeout-ms: 35000
+  # HTTP 最大重试次数
+  http-max-retries: 3
+  # 心跳检测
+  heartbeat-enabled: true

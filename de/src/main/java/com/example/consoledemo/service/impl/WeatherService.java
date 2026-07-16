@@ -13,8 +13,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @Service
@@ -36,9 +34,9 @@ public class WeatherService {
 
     @PostConstruct
     public void init() {
-        String masked = apiKey.length() > 8
+        String masked = (apiKey != null && apiKey.length() > 8)
                 ? apiKey.substring(0, 4) + "****" + apiKey.substring(apiKey.length() - 4)
-                : "****";
+                : "未配置";
         log.info("WeatherService 初始化: url={}, apiKey={}", url, masked);
     }
 
